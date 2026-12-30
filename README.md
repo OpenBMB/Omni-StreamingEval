@@ -1,15 +1,19 @@
-# Omni-DuplexEval: Evaluating Real-time Duplex Omni-modal Interaction
+# Omni-StreamingEval: Evaluating Real-Time Streaming Omni-Modal Interaction (formerly Omni-DuplexEval)
 
 <p align="center">
   📄 <a href="https://arxiv.org/abs/2605.17360" target="_blank">Paper</a> &nbsp; | &nbsp;
-  🤗 <a href="https://huggingface.co/datasets/Hothan/Omni-DuplexEval" target="_blank">Hugging Face Dataset</a> &nbsp;
+  🤗 <a href="https://huggingface.co/datasets/Hothan/Omni-StreamingEval" target="_blank">Hugging Face Dataset</a> &nbsp;
 </p>
 
-This directory contains the evaluation scripts for the Omni-DuplexEval benchmark.
+This directory contains the evaluation scripts for the Omni-StreamingEval benchmark.
+
+## News🔥
+
+- **[2026-12-30]** 🎉 **Omni-StreamingEval** has been adopted by [MiniCPM-o 5.5](https://huggingface.co/openbmb/MiniCPM-o-5_5) for evaluation, contributing to the advancement of full-duplex omni-modal models.
 
 ## Tasks
 
-Omni-DuplexEval contains two evaluation families:
+Omni-StreamingEval contains two evaluation families:
 
 - `real_time_description.py`: evaluates real-time description outputs with temporal sensitivity and content accuracy.
 - `proactive_reminder.py`: evaluates proactive event reminders, post-event reminders, and correction-style proactive responses.
@@ -32,7 +36,7 @@ Tested environment:
 Install dependencies:
 
 ```bash
-cd /path/to/Omni-DuplexEval
+cd /path/to/Omni-StreamingEval
 python -m pip install -r requirements.txt
 ```
 
@@ -143,7 +147,7 @@ Real-time description splits:
 
 ```bash
 python batch_real_time_description.py \
-  --dataset foragi/Omni-DuplexEval-Examples \
+  --dataset Hothan/Omni-StreamingEval \
   --response-root /path/to/model_responses \
   --output-root /path/to/eval_outputs/real_time_description \
   --model "$DUPLEXEVAL_MODEL" \
@@ -158,7 +162,7 @@ Proactive reminder and correction splits:
 
 ```bash
 python batch_proactive_reminder.py \
-  --dataset foragi/Omni-DuplexEval-Examples \
+  --dataset Hothan/Omni-StreamingEval \
   --response-root /path/to/model_responses \
   --output-root /path/to/eval_outputs/proactive_reminder \
   --model-id "$DUPLEXEVAL_MODEL" \
@@ -171,9 +175,9 @@ Dry-run mode prints the planned work without API calls:
 
 ```bash
 python batch_real_time_description.py \
-  --dataset foragi/Omni-DuplexEval-Examples \
+  --dataset Hothan/Omni-StreamingEval \
   --response-root /path/to/model_responses \
-  --output-root /tmp/Omni-DuplexEval_dryrun \
+  --output-root /tmp/Omni-StreamingEval_dryrun \
   --dry-run \
   --limit 1
 ```
@@ -204,8 +208,8 @@ Batch scripts additionally write:
 
 **BibTeX:**
 ```bibtex
-@misc{he2026omniduplexevalevaluatingrealtimeduplex,
-      title={Omni-DuplexEval: Evaluating Real-time Duplex Omni-modal Interaction}, 
+@misc{he2026omnistreamingevalevaluatingrealtimestreaming,
+      title={Omni-StreamingEval: Evaluating Real-Time Streaming Omni-Modal Interaction}, 
       author={Chaoqun He and Mingyang Xiang and Yingjing Xu and Bokai Xu and Junbo Cui and Jie Zhou and Yuan Yao and Lijie Wen},
       year={2026},
       eprint={2605.17360},
